@@ -1,0 +1,197 @@
+/**
+ * KOCHI — Chrome / Silver Discord Theme
+ * Custom CSS for Discord clients that support custom CSS (e.g. Vencord).
+ * Inspired by the supplied KOCHI chrome lettering image.
+ */
+
+:root {
+  --kochi-black: #050505;
+  --kochi-panel: #101010;
+  --kochi-panel-soft: #171717;
+  --kochi-silver: #e8e8e8;
+  --kochi-silver-dim: #a8a8a8;
+  --kochi-border: rgba(230, 230, 230, 0.18);
+  --kochi-glow: rgba(235, 235, 235, 0.16);
+  --background-primary: var(--kochi-black);
+  --background-secondary: #090909;
+  --background-secondary-alt: #0d0d0d;
+  --background-tertiary: #030303;
+  --background-floating: #111111;
+  --background-modifier-hover: rgba(255, 255, 255, 0.065);
+  --background-modifier-active: rgba(255, 255, 255, 0.10);
+  --background-modifier-selected: rgba(220, 220, 220, 0.12);
+  --text-normal: #eeeeee;
+  --text-muted: #929292;
+  --header-primary: #f5f5f5;
+  --header-secondary: #bdbdbd;
+  --interactive-normal: #c7c7c7;
+  --interactive-hover: #ffffff;
+  --interactive-active: #ffffff;
+  --brand-experiment: #bcbcbc;
+  --brand-experiment-560: #d8d8d8;
+  --scrollbar-thin-thumb: #555555;
+  --scrollbar-auto-thumb: #555555;
+  --scrollbar-auto-track: #090909;
+}
+
+/* App foundation */
+html, body,
+#app-mount,
+.appMount__51fd7,
+.app__160d8 {
+  background: var(--kochi-black) !important;
+  color: var(--text-normal);
+}
+
+.theme-dark {
+  --background-primary: #050505;
+  --background-secondary: #090909;
+  --background-secondary-alt: #101010;
+  --background-tertiary: #020202;
+  --background-floating: #111111;
+}
+
+/* Main surfaces */
+[class*="sidebar_"],
+[class*="chat_"],
+[class*="members_"],
+[class*="container_"],
+[class*="content_"],
+[class*="panels_"],
+[class*="standardSidebarView_"] {
+  background-color: rgba(8, 8, 8, 0.96) !important;
+}
+
+[class*="sidebar_"],
+[class*="members_"],
+[class*="panels_"],
+[class*="standardSidebarView_"] {
+  border-color: var(--kochi-border) !important;
+}
+
+/* Silver glass panels */
+[class*="container_"][class*="themed_"],
+[class*="messagesWrapper_"],
+[class*="searchResultsWrap_"],
+[class*="contentRegion_"],
+[class*="sidebarRegion_"] {
+  backdrop-filter: blur(12px);
+}
+
+[class*="card_"],
+[class*="item_"][class*="clickable_"],
+[class*="popout_"],
+[class*="menu_"],
+[class*="autocomplete_"] {
+  border: 1px solid var(--kochi-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+}
+
+/* Server and channel hover states */
+[class*="listItem_"] [class*="wrapper_"],
+[class*="channel_"],
+[class*="clickable_"] {
+  transition: background-color 160ms ease, border-color 160ms ease,
+              filter 160ms ease;
+}
+
+[class*="channel_"]:hover,
+[class*="clickable_"]:hover {
+  background: rgba(220, 220, 220, 0.075) !important;
+}
+
+[class*="modeSelected_"],
+[class*="selected_"][class*="container_"] {
+  background: linear-gradient(110deg, rgba(245,245,245,.16), rgba(120,120,120,.07)) !important;
+  border-left: 2px solid #e8e8e8;
+}
+
+/* Buttons — polished silver */
+button,
+[class*="button_"],
+[class*="lookFilled_"] {
+  transition: all 160ms ease;
+}
+
+[class*="lookFilled_"][class*="colorBrand_"],
+[class*="lookFilled_"][class*="colorPrimary_"] {
+  color: #080808 !important;
+  background: linear-gradient(135deg, #fafafa 0%, #bdbdbd 48%, #eeeeee 100%) !important;
+  border: 1px solid rgba(255,255,255,.72) !important;
+  box-shadow: 0 0 14px var(--kochi-glow);
+}
+
+[class*="lookFilled_"][class*="colorBrand_"]:hover,
+[class*="lookFilled_"][class*="colorPrimary_"]:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 0 20px rgba(255,255,255,.24);
+}
+
+/* Inputs */
+input,
+textarea,
+[class*="input_"],
+[class*="scrollableContainer_"] {
+  color: #f1f1f1 !important;
+}
+
+[class*="input_"],
+[class*="scrollableContainer_"] {
+  background: #101010 !important;
+  border: 1px solid var(--kochi-border) !important;
+  border-radius: 10px !important;
+}
+
+[class*="input_"]:focus-within,
+[class*="scrollableContainer_"]:focus-within {
+  border-color: rgba(245,245,245,.58) !important;
+  box-shadow: 0 0 0 2px rgba(230,230,230,.08);
+}
+
+/* Message area */
+[class*="message_"]:hover {
+  background: rgba(255,255,255,.025) !important;
+}
+
+[class*="mentioned_"] {
+  background: linear-gradient(90deg, rgba(220,220,220,.11), transparent) !important;
+  border-left: 2px solid #d8d8d8;
+}
+
+[class*="replying_"] {
+  background: rgba(210,210,210,.055) !important;
+}
+
+/* Dividers, separators and scrollbars */
+[class*="divider_"],
+[class*="sectionDivider_"],
+hr {
+  border-color: var(--kochi-border) !important;
+}
+
+* {
+  scrollbar-color: #555 #090909;
+}
+
+/* Profile, popouts and modals */
+[class*="userPopout_"],
+[class*="root_"][class*="modal_"],
+[class*="layer_"] [class*="root_"] {
+  background: #0b0b0b !important;
+  border: 1px solid rgba(235,235,235,.20) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 14px 44px rgba(0,0,0,.65), 0 0 22px rgba(255,255,255,.035);
+}
+
+/* Subtle metallic text highlight */
+[class*="title_"],
+[class*="header_"] {
+  text-shadow: 0 0 12px rgba(255,255,255,.08);
+}
+
+/* Keep the look restrained and readable */
+::selection {
+  color: #050505;
+  background: #dedede;
+}
